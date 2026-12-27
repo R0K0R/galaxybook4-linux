@@ -22,3 +22,6 @@ SOFTWARE.
 
 speakers/maxim-dsm-topology.patch modifies Sound Open Firmware and is licensed
 under BSD-3-Clause, as SOF is.
+
+The patches in fingerprint/ modify libfprint and are licensed under
+LGPL-2.1-or-later, as libfprint is.

@@ -1,11 +1,12 @@
-# Samsung's Windows audio and camera tuning on Linux (Galaxy Book4)
+# Galaxy Book4 on Linux: speakers, webcam, fingerprint reader
 
 On Linux, the Galaxy Book4's speakers sound thin and its webcam looks poor. The
 hardware is fine: Windows ships tuning data and processing that Linux does not
 have. This repository documents what that is, where it lives, and how to run it
-on Linux, **using the files from your own laptop**.
+on Linux, **using the files from your own laptop**. It also has two fixes for the
+fingerprint reader, which need no Samsung files.
 
-Status: both work on one machine, a **Galaxy Book4 Pro 360** (NT960QGK, audio
+Status: all three work on one machine, a **Galaxy Book4 Pro 360** (NT960QGK, audio
 subsystem `144D:C892`, Meteor Lake), on Linux 7.3 with SOF firmware 2.14.1.
 Other models are untested. Reports are welcome.
 
@@ -13,6 +14,7 @@ Other models are untested. Reports are welcome.
 |---|---|---|
 | Speakers | Maxim's speaker processing (DSM) on Intel's audio DSP, with Samsung's 254 parameters | [docs/speakers.md](docs/speakers.md) |
 | Webcam | the IPU6's image processor, with the tuning for this camera module | [docs/webcam.md](docs/webcam.md) |
+| Fingerprint reader | crashes, and valid fingers being rejected | [docs/fingerprint.md](docs/fingerprint.md) |
 
 ## No Samsung files here
 
@@ -56,9 +58,11 @@ and keep the stock topology to go back to.
 
 - Kevin Cuperus: [MAX98390 HDA amplifier driver](https://github.com/thesofproject/linux/pull/5616)
 - [Andycodeman/samsung-galaxy-book-linux-fixes](https://github.com/Andycodeman/samsung-galaxy-book-linux-fixes): the 26 MHz sensor driver and the rotation fix the webcam needs
+- [TenSeventy7/libfprint-egismoc-sdcp](https://github.com/TenSeventy7/libfprint-egismoc-sdcp): support for the fingerprint reader
 - [Sound Open Firmware](https://github.com/thesofproject/sof), and Intel's [ipu6-drivers](https://github.com/intel/ipu6-drivers) and [ipu6-camera-hal](https://github.com/intel/ipu6-camera-hal)
 
 A complete NixOS setup is in [R0K0R/nixos](https://github.com/R0K0R/nixos/tree/main/features/hardware/samsung-galaxybook).
 
 Scripts and text: MIT. `speakers/maxim-dsm-topology.patch` changes SOF files and
-is BSD-3-Clause like them. Not affiliated with Samsung, Maxim/Analog Devices or Intel.
+is BSD-3-Clause like them;
+the patches in `fingerprint/` change libfprint and are LGPL-2.1-or-later like it. Not affiliated with Samsung, Maxim/Analog Devices or Intel.
