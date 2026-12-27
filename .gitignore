@@ -1,0 +1,8 @@
+/out/
+*.bin
+*.aiqb
+*.cpf
+*.inf
+*.wim
+graph_settings_*.xml
+*.tplg
